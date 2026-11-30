@@ -1,0 +1,59 @@
+import SwiftUI
+
+struct ContentView: View {
+
+    @State private var showAlert = false
+
+    var body: some View {
+
+        VStack(spacing: 20) {
+
+            Button("Click Me") {
+                showAlert = true
+            }
+
+        }
+        .alert("Hello!", isPresented: $showAlert) {
+            Button("OK", role: .cancel) {
+            }
+        } message: {
+            Text("Welcome to SwiftUI")
+        }
+    }
+}
+
+
+
+#delete confirmation
+
+import SwiftUI
+
+struct ContentView: View {
+
+    @State private var showAlert = false
+
+    var body: some View {
+
+        VStack {
+
+            Button("Delete File") {
+                showAlert = true
+            }
+            .foregroundColor(.red)
+
+        }
+        .alert("Delete File?", isPresented: $showAlert) {
+
+            Button("Delete", role: .destructive) {
+                print("File Deleted")
+            }
+
+            Button("Cancel", role: .cancel) {
+                print("Cancelled")
+            }
+
+        } message: {
+            Text("Are you sure you want to delete this file?")
+        }
+    }
+}
