@@ -1,0 +1,27 @@
+import SwiftUI
+
+struct ContentView: View {
+
+    @State private var gender = "Female"
+
+    var body: some View {
+
+        VStack(spacing: 20) {
+
+            Text("Registration Form")
+                .font(.largeTitle)
+
+            Picker("Gender", selection: $gender) {
+
+                Text("Male").tag("Male")
+                Text("Female").tag("Female")
+                Text("Other").tag("Other")
+
+            }
+            .pickerStyle(.segmented)
+
+            Text("Selected: \(gender)")
+        }
+        .padding()
+    }
+}
