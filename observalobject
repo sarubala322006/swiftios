@@ -1,0 +1,56 @@
+
+import SwiftUI
+
+class CounterViewModel: ObservableObject {
+
+    @Published var count = 0
+
+    func increaseCount() {
+        count += 1
+    }
+}
+
+struct ContentView: View {
+
+    @StateObject private var viewModel = CounterViewModel()
+
+    var body: some View {
+
+        VStack(spacing: 20) {
+
+            Text("Parent View")
+                .font(.largeTitle)
+
+            Text("Count: \(viewModel.count)")
+                .font(.title)
+
+            Button("Increase Count") {
+                viewModel.increaseCount()
+            }
+
+            ChildView(viewModel: viewModel)
+        }
+        .padding()
+    }
+}
+
+struct ChildView: View {
+
+    @ObservedObject var viewModel: CounterViewModel
+
+    var body: some View {
+
+        VStack(spacing: 15) {
+
+            Text("Child View")
+                .font(.headline)
+
+            Text("Child Count: \(viewModel.count)")
+
+            Button("Increase from Child") {
+                viewModel.increaseCount()
+            }
+        }
+        .padding()
+    }
+}
